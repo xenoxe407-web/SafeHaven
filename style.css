@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e2d4f0; 
+    background-image: url('Tulips background.png'); 
+    background-size: cover; 
+    background-position: center;
+    background-attachment: fixed; 
+    background-repeat: no-repeat;
+    
+    font-family: 'Short Stack', cursive; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+.memorial-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 24px; 
+    box-shadow: 0 10px 30px rgba(147, 112, 219, 0.2); 
+    padding: 40px 30px;
+    text-align: center;
+}
+
+
+.media-box {
+    width: 160px;
+    height: 160px;
+    border: 3px solid #bfa3db; 
+    border-radius: 20px; 
+    margin: 0 auto 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fafafa;
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+}
+
+.media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+
+.title {
+    font-family: 'Cabin Sketch', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #2b5797;
+    line-height: 1.1;
+}
+
+
+.text-for {
+    font-family: 'Cabin Sketch', cursive;
+    font-size: 1.6rem; 
+    font-weight: 700;
+    color: #2b5797;
+    margin-top: 5px;
+    line-height: 1;
+}
+
+
+.text-tin {
+    font-family: 'Cabin Sketch', cursive;
+    font-size: 5rem; 
+    font-weight: 700;
+    color: #2b5797;
+    letter-spacing: 1px; 
+    margin-bottom: 15px; 
+    line-height: 1;
+}
+
+
+.emoticon {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 3rem;
+    color: #2b5797;
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dates {
+    font-family: 'Short Stack', cursive;
+    font-size: 1rem;
+    color: #2b5797;
+    margin-bottom: 35px;
+}
+
+.instruction {
+    font-family: 'Short Stack', cursive;
+    font-style: italic;
+    color: #2b5797;
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+}
+
+
+.proceed-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Short Stack', cursive;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2b5797;
+    border: 2px solid #2b5797;
+    border-radius: 10px; 
+    padding: 8px 35px;
+    background-color: transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.proceed-btn:hover {
+    background-color: #2b5797;
+    color: #ffffff;
+}
+
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px; 
+    margin-top: 10px;
+}
+
+
+.back-btn {
+    color: #666666;
+    border-color: #666666;
+}
+
+.back-btn:hover {
+    background-color: #666666;
+    color: #ffffff;
+}

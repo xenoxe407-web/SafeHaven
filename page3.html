@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin's Safe Haven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Quicksand:wght@500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+
+        .collage-container {
+            position: relative;
+            width: 100%;
+        }
+
+
+        .photo-frame {
+            background: #ffffff;
+            padding: 8px 8px 20px 8px; /* Mas malapad ang ilalim parang tunay na polaroid */
+            border: 1px solid #e0d8f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+
+        .top-photos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .img-haha { width: 100px; height: 110px; transform: rotate(-8deg); }
+        .img-wow { width: 110px; height: 120px; transform: rotate(4deg); margin-top: -15px; }
+        .img-awooo { width: 105px; height: 115px; transform: rotate(12deg); }
+
+
+        .welcome-text {
+            font-family: 'Short Stack', cursive;
+            font-size: 1.15rem;
+            color: #2b5797;
+            margin-bottom: 5px;
+        }
+
+        .main-heading {
+            font-family: 'Cabin Sketch', cursive;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #2b5797;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .description-p {
+            font-family: 'Short Stack', cursive;
+            font-size: 1rem;
+            color: #2b5797;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            padding: 0 15px;
+        }
+
+
+        .bottom-photos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 30px;
+            margin-bottom: 35px;
+        }
+
+        .img-night { width: 120px; height: 130px; transform: rotate(-10deg); }
+        .img-cool { width: 125px; height: 135px; transform: rotate(7deg); }
+
+
+        .nav-arrows {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            bottom: -20px;
+            left: -15px;
+            right: -15px;
+        }
+
+        .arrow-btn {
+            background-color: #2b5797;
+            color: #ffffff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(43, 87, 151, 0.3);
+            transition: all 0.2s ease;
+            border: 2px solid #ffffff;
+        }
+
+        .arrow-btn:hover {
+            background-color: #e2d4f0;
+            color: #2b5797;
+            border-color: #2b5797;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+
+    <div style="position: relative; width: 100%; max-width: 450px;">
+        
+        <div class="memorial-card" style="padding: 25px 20px;">
+            <div class="collage-container">
+                
+
+                <div class="top-photos">
+                    <div class="photo-frame img-haha">
+                        <img src="images/hahaha.png" alt="Haha">
+                    </div>
+                    <div class="photo-frame img-wow">
+                        <img src="images/a wow.png" alt="A Wow">
+                    </div>
+                    <div class="photo-frame img-awooo">
+                        <img src="images/awooo.png" alt="Awooo">
+                    </div>
+                </div>
+
+   
+                <div class="welcome-text">Welcome to</div>
+                <div class="main-heading">TIN's SAFE HAVEN</div>
+                
+                <div class="description-p">This is a small space created in loving memory of TIN.</div>
+                <div class="description-p">Here you find messages, memories, and the words we wish we could still tell her.</div>
+                <div class="description-p" style="margin-bottom: 0;">May this place remind us that love never truly leaves.</div>
+
+        
+                <div class="bottom-photos">
+                    <div class="photo-frame img-night">
+                        <img src="images/good night.png" alt="Good Night">
+                    </div>
+                    <div class="photo-frame img-cool">
+                        <img src="images/do I look cool yet.png" alt="Cool">
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+  
+        <div class="nav-arrows">
+        
+            <a href="page2.html" class="arrow-btn" title="Back">&#8592;</a>
+            
+       
+            <a href="page4.html" class="arrow-btn" title="Next">&#8594;</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Until We Meet Again</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght=500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('back12.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            /* iOS SAFE SYSTEM FALLBACK FONTS */
+            font-family: 'Short Stack', cursive, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .mobile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 94vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10px;
+        }
+
+        /* TEXT BLOCK OVERLAY */
+        .dedication-card {
+            background: rgba(255, 255, 255, 0.5); 
+            width: 90%;
+            padding: 15px 10px;
+            border-radius: 15px;
+            text-align: center;
+            color: #1a3a5f;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .dedication-card p {
+            margin-bottom: 8px;
+        }
+
+        .closing-line {
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* CENTER PORTRAIT IMAGE */
+        .portrait-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 10px 0;
+        }
+
+        .portrait-img {
+            width: 75%;
+            max-width: 260px;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: block;
+        }
+
+        /* BOTTOM NAV ROW WITH EXIT BUTTON */
+        .navigation-row {
+            width: 92%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 10px;
+            z-index: 5;
+        }
+
+        .custom-nav-btn {
+            flex: 1;
+            background-color: #1d3557; 
+            color: #ffffff;
+            padding: 12px 0;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(29, 53, 87, 0.35);
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .custom-nav-btn:hover {
+            background-color: #ffffff;
+            color: #1d3557;
+            border-color: #1d3557;
+        }
+
+        .exit-btn {
+            background-color: #e63946; 
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.35);
+        }
+
+        .exit-btn:hover {
+            background-color: #ffffff;
+            color: #e63946;
+            border-color: #e63946;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        
+        <div class="dedication-card">
+            <p>And to you, Tin—thank you for every smile you shared, every heart you touched, and every memory you unknowingly left behind.</p>
+            <p>You may no longer be with us, but you will always have a home here, where you are loved, remembered, and never forgotten.</p>
+            <div class="closing-line">Until we meet again. ♡</div>
+        </div>
+
+        <div class="portrait-container">
+            <img src="images/flower.png" class="portrait-img" alt="Tin's Portrait">
+        </div>
+
+        <div class="navigation-row">
+            <a href="page12.html" class="custom-nav-btn">&larr; Back</a>
+            <a href="index.html" class="custom-nav-btn exit-btn" onclick="handleExit()">Exit</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>

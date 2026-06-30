@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remembering Cath/Tin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Ibinabalik ang default font mo para sa rest ng text base sa style.css mo */
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .top-emoticon {
+            font-size: 2.2rem;
+            color: #2b5797;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .verse-heading {
+            font-size: 1.15rem;
+            color: #2b5797;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .verse-reference {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #2b5797;
+            margin-bottom: 12px;
+        }
+
+        .verse-text {
+            font-size: 0.95rem;
+            color: #2b5797;
+            line-height: 1.5;
+            padding: 0 10px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+    
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        /* DITO LANG NATIN BINAGO: Ginawang simple at malinis na font ang buttons */
+        .button-group .proceed-btn {
+            flex: 1;
+            max-width: 120px;
+            padding: 8px 0;
+            text-align: center;
+            font-weight: 700;
+            /* Puwersahang Quicksand para mawala ang cursive sa back/next */
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .back-btn {
+            color: #666666 !important;
+            border-color: #666666 !important;
+        }
+
+        .back-btn:hover {
+            background-color: #666666 !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+
+        <div class="top-emoticon">(˶ᵔ ᵕ ᵔ˶)</div>
+
+        <div class="memorial-card">
+
+            <div class="media-box">
+                <img src="2ndpage.jpg" alt="Cath/Tin">
+            </div>
+
+            <div class="text-for" style="margin-top: 0; font-size: 1.8rem; font-family: 'Cabin Sketch', cursive !important;">REMEMBERING</div>
+            <div class="text-tin" style="font-size: 3.2rem; margin-bottom: 5px; font-family: 'Cabin Sketch', cursive !important;">CATH/TIN</div>
+            
+            <div class="verse-heading">Her Fave life verse!</div>
+            <div class="verse-reference">1 Cor 10:13</div>
+            
+            <div class="verse-text">
+                The temptations in your life are no different from what others experience. And God is faithful. He will not allow the temptation to be more than you can stand. When you are tempted, he will show you a way out so that you can endure.<br>
+                <strong>(NLT)</strong>
+            </div>
+            
+
+            <div class="button-group">
+                <a href="index.html" class="proceed-btn back-btn">BACK</a>
+                <a href="page3.html" class="proceed-btn">NEXT</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>

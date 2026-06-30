@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin's Story Continues</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght=500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('back10.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            font-family: 'Short Stack', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .mobile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 94vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10px;
+        }
+
+        
+        .message-card {
+            background: rgba(255, 255, 255, 0.85); 
+            width: 92%;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            color: #1a3a5f;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            border: 1px dashed rgba(26, 58, 95, 0.2);
+            margin-top: 10px;
+            backdrop-filter: blur(2px); 
+        }
+
+
+        .flower-space {
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        /* BOTTOM NAV ROW */
+        .navigation-row {
+            width: 92%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 10px;
+        }
+
+        .custom-nav-btn {
+            flex: 1;
+            background-color: #1d3557; 
+            color: #ffffff;
+            padding: 13px 0;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(29, 53, 87, 0.35);
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .custom-nav-btn:hover {
+            background-color: #ffffff;
+            color: #1d3557;
+            border-color: #1d3557;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        
+        <div class="message-card">
+            Though this chapter was filled with goodbyes, Tin's story does not end here. She continues to live on through the memories she created, the friendships she built, and the kindness she shared with everyone fortunate enough to know her.
+        </div>
+
+        <div class="flower-space"></div>
+
+        <div class="navigation-row">
+            <a href="page10.html" class="custom-nav-btn">&larr; Back</a>
+            <a href="page12.html" class="custom-nav-btn">Next &rarr;</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>

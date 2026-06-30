@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Loving Memory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght=500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('back11.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            font-family: 'Short Stack', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .mobile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 94vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px;
+        }
+
+        /* CARD HEADER TEXT */
+        .message-card {
+            background: rgba(255, 255, 255, 0.88);
+            width: 92%;
+            padding: 18px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            color: #1a3a5f;
+            font-size: 1rem;
+            line-height: 1.6;
+            border: 1px dashed rgba(26, 58, 95, 0.2);
+            margin-top: 5px;
+            backdrop-filter: blur(2px);
+            z-index: 5;
+        }
+
+        /* SCATTERED PHOTO FRAMES AREA */
+        .gallery-container {
+            width: 100%;
+            flex-grow: 1;
+            position: relative;
+            margin: 15px 0;
+        }
+
+        /* PHOTO FRAMES STYLING WITH THICK BORDER LIKE MOCKUP */
+        .photo-frame {
+            position: absolute;
+            background: #ffffff;
+            padding: 8px 8px 12px 8px;
+            border: 3px solid #000000; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* EXACT POSITIONING MATCHING THE ENVELOPE/GIF DRIFT */
+        .frame-1 {
+            width: 165px;
+            top: 5%;
+            left: 8%;
+            transform: rotate(-12deg);
+        }
+
+        .frame-2 {
+            width: 165px;
+            top: 30%;
+            right: 8%;
+            transform: rotate(14deg);
+        }
+
+        .frame-3 {
+            width: 175px;
+            bottom: 8%;
+            left: 12%;
+            transform: rotate(-8deg);
+        }
+
+        /* BOTTOM NAV ROW */
+        .navigation-row {
+            width: 92%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 5px;
+            z-index: 5;
+        }
+
+        .custom-nav-btn {
+            flex: 1;
+            background-color: #1d3557; 
+            color: #ffffff;
+            padding: 12px 0;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(29, 53, 87, 0.35);
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .custom-nav-btn:hover {
+            background-color: #ffffff;
+            color: #1d3557;
+            border-color: #1d3557;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        
+        <!-- HEADER TEXT -->
+        <div class="message-card">
+            Thank you for spending a moment remembering Tin. This little sanctuary exists to preserve the memories shared by the people whose lives she touched. May it continue to remind every visitor that love and kindness live on through those who remember.
+        </div>
+
+        <!-- PHOTO DRIFT GRID BASED ON YOUR IMAGES -->
+        <div class="gallery-container">
+            
+            <!-- First Image Frame (Top-Left Position) -->
+            <div class="photo-frame frame-1">
+                <img src="images/love you.png" alt="Memory Frame 1">
+            </div>
+
+            <!-- Second Image Frame (Middle-Right Position) -->
+            <div class="photo-frame frame-2">
+                <img src="images/sorry too cute.png" alt="Memory Frame 2">
+            </div>
+
+            <!-- Third Image Frame (Bottom-Left Position) -->
+            <div class="photo-frame frame-3">
+                <img src="images/oh yeah.png" alt="Memory Frame 3">
+            </div>
+
+        </div>
+
+        <!-- TWO-BUTTON BOTTOM NAVIGATION ROW -->
+        <div class="navigation-row">
+            <a href="page11.html" class="custom-nav-btn">&larr; Back</a>
+            <a href="page13.html" class="custom-nav-btn">Next &rarr;</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>

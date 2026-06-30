@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Prayers for Tin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Quicksand:wght@500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('back3.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            font-family: 'Short Stack', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 15px 15px 90px 15px; 
+        }
+
+
+        .mobile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+        .prayers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+
+        .screenshot-container {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            background: #ffffff;
+            border: 2px solid #104c91; 
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+  
+        .info-message-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 41, 102, 0.15);
+            border: 2px solid #104c91;
+            margin-top: 5px;
+            color: #0b2545;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Fixed Navigation Arrows Area sa screen */
+        .nav-arrows {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 420px;
+            padding: 0 20px;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .arrow-btn {
+            background-color: #104c91; 
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease;
+            border: 2px solid #ffffff;
+            pointer-events: auto;
+        }
+
+        .arrow-btn:hover {
+            background-color: #f7b05b;
+            color: #0b2545;
+            border-color: #0b2545;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        
+
+        <div class="prayers-list">
+            <div class="screenshot-container">
+                <img src="Prayers/wish6.png" alt="Wish 6">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish7.png" alt="Wish 7">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish8.png" alt="Wish 8">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish9.png" alt="Wish 9">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish10.png" alt="Wish 10">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish11.png" alt="Wish 11">
+            </div>
+        </div>
+
+
+        <div class="info-message-box">
+            Aside from being fondly called 'Mowm' or 'Mom', she is widely known by her in-game name, <strong>Asteria / DeerAste</strong>. She is deeply loved and truly considered the mother of our server.
+        </div>
+
+
+        <div class="nav-arrows">
+            <a href="page4.html" class="arrow-btn" title="Back">&#8592;</a>
+            <a href="page6.html" class="arrow-btn" title="Next">&#8594;</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+
+</body>
+</html>

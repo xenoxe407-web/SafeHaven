@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayers for Tin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Quicksand:wght@500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('back2.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            font-family: 'Short Stack', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Ginawang center para pumagitna vertically */
+            min-height: 100vh;
+            padding: 20px 15px 80px 15px; /* Binawasan ang bottom padding para balanse */
+        }
+
+
+        .mobile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Bahagyang nilakihan para hindi dikit-dikit ang mga screenshots */
+            justify-content: center;
+        }
+
+
+        .intro-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 41, 102, 0.15);
+            border: 2px solid #104c91;
+        }
+
+        .intro-box p {
+            color: #0b2545;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            margin-bottom: 6px;
+        }
+
+        .intro-box p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        .prayers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+
+        .screenshot-container {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+
+        .nav-arrows {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            bottom: 20px; /* Tinaasan ng kaunti para hindi sagad sa pinakababa */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 420px;
+            padding: 0 20px;
+            z-index: 999;
+            pointer-events: none; 
+        }
+
+        .arrow-btn {
+            background-color: #104c91; 
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease;
+            border: 2px solid #ffffff;
+            pointer-events: auto; 
+        }
+
+        .arrow-btn:hover {
+            background-color: #f7b05b;
+            color: #0b2545;
+            border-color: #0b2545;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        
+        <div class="intro-box">
+            <p>This is where the story begins. Before these became memories, they were messages of hope from people praying for Tin's recovery.</p>
+            <p>Reading them today reminds us that she was deeply loved, cared for, and never alone.</p>
+        </div>
+
+        <div class="prayers-list">
+            <div class="screenshot-container">
+                <img src="Prayers/wish1.png" alt="Wish 1">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish2.png" alt="Wish 2">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish3.png" alt="Wish 3">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish4.png" alt="Wish 4">
+            </div>
+            <div class="screenshot-container">
+                <img src="Prayers/wish5.png" alt="Wish 5">
+            </div>
+        </div>
+
+        <div class="nav-arrows">
+            <a href="page3.html" class="arrow-btn" title="Back">&#8592;</a>
+            <a href="page5.html" class="arrow-btn" title="Next">&#8594;</a>
+        </div>
+
+    </div>
+
+    <script>
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+        window.bgAudio.play().catch(err => {
+            console.log("Browser blocked initial autoplay. Waiting for user interaction on page 2.");
+            
+            const playOnInteraction = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+            };
+            document.addEventListener('click', playOnInteraction);
+            document.addEventListener('touchstart', playOnInteraction);
+        });
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>

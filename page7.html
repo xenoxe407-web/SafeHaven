@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght=500;700&family=Short+Stack&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('back5.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            font-family: 'Short Stack', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .mobile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* MAIN CENTER ENVELOPE GROUP */
+        .envelope-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            z-index: 20; /* Itinaas mula 15 para hindi matakpan ng ambient elements */
+            transition: transform 0.3s ease, opacity 0.4s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-svg {
+            width: 170px; 
+            height: auto;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+        }
+
+        .envelope-label {
+            position: absolute;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            background: rgba(11, 37, 69, 0.85); 
+            padding: 5px 14px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* AMBIENT SCREEN ELEMENTS */
+        .ambient-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            z-index: 5;
+        }
+
+        .ambient-elements.hidden {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        /* POLAROID FRAMES */
+        .polaroid {
+            position: absolute;
+            background: #ffffff;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            border: 1px solid rgba(0,0,0,0.1);
+            width: 140px;
+            height: 160px;
+            pointer-events: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) !important;
+            z-index: 25;
+        }
+
+        .photo-top-left { top: 4%; left: 4%; transform: rotate(-10deg); }
+        .photo-top-right { top: 12%; right: 6%; transform: rotate(8deg); }
+        .photo-bottom-left { bottom: 16%; left: 4%; transform: rotate(-6deg); }
+        .photo-bottom-right { bottom: 18%; right: 4%; transform: rotate(6deg); }
+
+        /* POP-UP LETTER DESIGN */
+        .letter-pop-up {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            max-height: 565px;
+            background-image: url('back6.png');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            padding: 20px; 
+            display: flex;
+            flex-direction: column;
+            
+            opacity: 0;
+            transform: scale(0.8) translateY(40px);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            z-index: 30;
+        }
+
+        .letter-pop-up.open {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Minimalist Close Icon */
+        .close-letter-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.08);
+            color: #0c1b2a;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            z-index: 40;
+        }
+
+        .close-letter-icon:hover {
+            background: rgba(0, 0, 0, 0.18);
+            transform: scale(1.1);
+        }
+
+
+        .letter-content {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            align-items: flex-start;
+            padding-top: 20px; /* Nilagyan ng value para hindi error */
+        }
+
+
+        .text-card {
+            background: rgba(255, 255, 255, 0.82); 
+            padding: 20px 15px;
+            border-radius: 15px;
+            color: #06121e; 
+            font-size: 1.12rem;
+            line-height: 1.7;
+            text-align: justify;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .letter-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background: rgba(12, 27, 42, 0.3);
+            border-radius: 4px;
+        }
+
+        /* NAVIGATION ARROWS */
+        .nav-arrows {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            bottom: 2%;
+            left: 5%;
+            right: 5%;
+            pointer-events: auto;
+        }
+
+        .custom-nav-btn {
+            background-color: #104c91; 
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .custom-nav-btn:hover {
+            background-color: #ffffff;
+            color: #104c91;
+            border-color: #104c91;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        
+        <div class="envelope-wrapper" id="envelopeBlock" onclick="openLetter()">
+            <svg class="envelope-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" fill="#e5989b" stroke="#ffffff" stroke-width="1.5"/>
+                <path d="M22 6L12 13L2 6" stroke="#b5828c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="envelope-label">Click to open</div>
+        </div>
+
+        <div class="ambient-elements" id="ambientElements">
+            
+            <div class="polaroid photo-top-left">
+                <img src="images/cutie.png" alt="Cutie">
+            </div>
+            <div class="polaroid photo-top-right">
+                <img src="images/smile.png" alt="Smile">
+            </div>
+            <div class="polaroid photo-bottom-left">
+                <img src="images/meow.png" alt="Meow">
+            </div>
+            <div class="polaroid photo-bottom-right">
+                <img src="images/filter.png" alt="Filter">
+            </div>
+
+            <div class="nav-arrows">
+                <a href="page6.html" class="custom-nav-btn">&#8592; Back</a>
+                <a href="page8.html" class="custom-nav-btn">Next &#8594;</a>
+            </div>
+
+        </div>
+
+        <div class="letter-pop-up" id="letterPopUp">
+            <button class="close-letter-icon" onclick="closeLetter()" title="Close Letter">✕</button>
+            
+            <div class="letter-content">
+                <div class="text-card">
+                    "Some people leave behind achievements, while others leave behind memories that never fade. Tin was one of those people whose kindness, strength, and genuine care made a lasting difference in the lives she touched. Long after the conversations ended, the impact she left continues to be remembered with gratitude and love."
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('letterPopUp').classList.add('open');
+            document.getElementById('envelopeBlock').style.display = 'none';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterPopUp').classList.remove('open');
+            document.getElementById('envelopeBlock').style.display = 'flex';
+        }
+
+        // --- CONTINUOUS MUSIC ENGINE ---
+        if (!window.bgAudio) {
+            window.bgAudio = new Audio('Piano.mp3');
+            window.bgAudio.loop = true;
+            window.bgAudio.volume = 0.6;
+        }
+
+
+        const savedTime = localStorage.getItem('musicTime');
+        if (savedTime) {
+            window.bgAudio.currentTime = parseFloat(savedTime);
+        }
+
+
+        window.bgAudio.play().catch(err => {
+            console.log("Waiting for interaction to play on page 7.");
+            const forcePlay = () => {
+                window.bgAudio.play();
+                document.removeEventListener('click', forcePlay);
+                document.removeEventListener('touchstart', forcePlay);
+            };
+            document.addEventListener('click', forcePlay);
+            document.addEventListener('touchstart', forcePlay);
+        });
+
+        window.bgAudio.addEventListener('timeupdate', () => {
+            if (window.bgAudio && !window.bgAudio.paused) {
+                localStorage.setItem('musicTime', window.bgAudio.currentTime);
+            }
+        });
+    </script>
+
+</body>
+</html>
